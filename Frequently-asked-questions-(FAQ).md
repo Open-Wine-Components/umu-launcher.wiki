@@ -16,7 +16,7 @@ However, launching the second game with fsync disabled would be invalid:
 ### How do I use a Proton that is installed in a system path?
 umu-launcher only searches `$HOME/.local/share/Steam/compatibilitytools.d` for UMU-Proton or GE-Proton builds when configured to use the latest Proton build. See the [documentation](https://github.com/Open-Wine-Components/umu-launcher/blob/main/docs/umu.1.scd#examples) for an example on how to do this.
 
-Proton is compiled and is designed to execute in a runtime environment, and the reason umu-launcher does not search system paths is because compatibility tools there may not all be compiled against the [Steam Linux Runtime](https://gitlab.steamos.cloud/steamrt/steam-runtime-tools/-/blob/main/docs/container-runtime.md?ref_type=heads). Since the goal of this project is for users to run their games through Proton just as it were launched from Steam, using Proton builds built outside the SLR would be against the project's goals.
+Proton is compiled and is designed to execute in a runtime environment, and the reason umu-launcher does not search system paths is because compatibility tools there may not all be compiled against the [Steam Linux Runtime](https://gitlab.steamos.cloud/steamrt/steam-runtime-tools/-/blob/main/docs/container-runtime.md?ref_type=heads). Since the goal of this project is for users to run their games through Proton just as it were launched from Steam, using Proton builds that were compiled outside the SLR would be against the project's goals.
 
 To use a Proton build installed in a system path, explicitly set the path in `PROTONPATH`. For example:
 
