@@ -6,9 +6,9 @@ Also, it's important that the Proton or wine configuration for each _nth_ game i
 
 > GAMEID=0 umu-run foo
 
-> GAMEID=0 PROTON_VERB=runinprefix foo
+> GAMEID=0 PROTON_VERB=runinprefix umu-run foo
 
 However, launching the second game with fsync disabled would be invalid:
 > GAMEID=0 umu-run foo
 
-> GAMEID=0 PROTON_VERB=runinprefix PROTON_NO_FSYNC=1 foo
+> GAMEID=0 PROTON_VERB=runinprefix PROTON_NO_FSYNC=1 umu-run foo
