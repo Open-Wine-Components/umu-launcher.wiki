@@ -27,7 +27,7 @@ Proton is compiled and is designed to execute in a runtime environment, and the 
 
 By default, `pressure-vessel` exposes the entirety of the user's home directory and environment variables defined in the [compatibility tools interface](https://gitlab.steamos.cloud/steamrt/steam-runtime-tools/-/blob/main/docs/steam-compat-tool-interface.md#environment), while only a [subset of the host's filesystem paths to its container](https://gitlab.steamos.cloud/steamrt/steam-runtime-tools/-/blob/main/docs/slr-for-game-developers.md#access-to-filesystems).
 
-To make more files available to the Steam Runtime container, set `STEAM_COMPAT_LIBRARY_PATHS` with a value or a colon-delimited values of _absolute_ filesystem paths.
+To make more files available to the Steam Runtime container, set `STEAM_COMPAT_LIBRARY_PATHS` with a value or colon-delimited values of _absolute_ filesystem paths.
 
 > GAMEID=0 STEAM_COMPAT_LIBRARY_PATHS="/foo:/bar" umu-run baz
 
