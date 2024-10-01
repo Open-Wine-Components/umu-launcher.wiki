@@ -22,3 +22,13 @@ To use a Proton build installed in a system path, explicitly set the path in `PR
 umu-launcher **only** searches `$HOME/.local/share/Steam/compatibilitytools.d` for UMU-Proton or GE-Proton builds when configured to use the latest Proton build. See the [documentation](https://github.com/Open-Wine-Components/umu-launcher/blob/main/docs/umu.1.scd#examples) for an example on how to do this.
 
 Proton is compiled and is designed to execute in a runtime environment, and the reason umu-launcher does not search system paths is because compatibility tools there may not all be compiled against the [Steam Linux Runtime](https://gitlab.steamos.cloud/steamrt/steam-runtime-tools/-/blob/main/docs/container-runtime.md?ref_type=heads). Since the goal of this project is for users to run their games through Proton just as it were launched from Steam, using Proton builds that were compiled outside the SLR would be against the project's goals.
+
+### How do I make more files available to the Steam Runtime container?
+
+By default, `pressure-vessel` exposes the entirety of the user's home directory and environment variables defined in the [compatibility tools interface](https://gitlab.steamos.cloud/steamrt/steam-runtime-tools/-/blob/main/docs/steam-compat-tool-interface.md#environment), while only a [subset of the host's filesystem paths to its container](https://gitlab.steamos.cloud/steamrt/steam-runtime-tools/-/blob/main/docs/slr-for-game-developers.md#access-to-filesystems).
+
+To make more files available to the Steam Runtime container, set `STEAM_COMPAT_LIBRARY_PATHS` with a value or a colon-delimited values of _absolute_ filesystem paths.
+
+> GAMEID=0 STEAM_COMPAT_LIBRARY_PATHS="/foo:/bar" umu-run baz
+
+Alternatively, setting either`PRESSURE_VESSEL_FILESYSTEMS_RO` or `PRESSURE_VESSEL_FILESYSTEMS_RW` are also valid.
