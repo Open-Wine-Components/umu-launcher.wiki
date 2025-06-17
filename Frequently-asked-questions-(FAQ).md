@@ -35,13 +35,13 @@ Alternatively, setting either`PRESSURE_VESSEL_FILESYSTEMS_RO` or `PRESSURE_VESSE
 
 ### Why am I not able to see my game when using my launcher from Steam mode (Gaming mode)?
 
-Currently, to launch your game in Steam mode, umu-launcher depends on the Proton verb `waitforexitandrun` and _at least one_ of Steam's Shader Pre-Caching environment variables to be set in the environment, namely: 
+Currently, to launch your game in Steam mode, umu-launcher depends on the Proton verb `waitforexitandrun` and the [app ID](https://developer.valvesoftware.com/wiki/Steam_Application_IDs) that Steam assigned for the non-Steam game. Currently, umu-launcher gets the Steam app ID from Steam's Shader Pre-Caching environment variables, namely: 
 * `STEAM_COMPAT_TRANSCODED_MEDIA_PATH`
 * `STEAM_COMPAT_MEDIA_PATH`
 * `STEAM_FOSSILIZE_DUMP_PATH`
 * `DXVK_STATE_CACHE_PATH`
 
-For the latter, simply ensure that Shader Pre-Caching is enabled in Steam. If neither conditions are met, umu-launcher will not be able to show the game window and you will continue to see a window with Steam's spinner. 
+For the latter, simply ensure that Shader Pre-Caching is enabled in Steam. Otherwise, since [umu-launcher@8ed817f](https://github.com/Open-Wine-Components/umu-launcher/commit/8ed817f83a49eefadee7c8af9e59b01d24f4317c), the non-Steam game's app ID will attempted to be derived from the ```SteamGameId``` environment variable. If neither conditions are met, umu-launcher will not be able to show the game window and you will continue to see a window with Steam's spinner.
 
 The problem of not being able to see the game's window is [currently an upstream issue](https://github.com/ValveSoftware/gamescope/issues/1341) in gamescope that only affects Flatpak applications in Steam mode as one can find that this issue will not exist when launching the game from the desktop environment instead. The exact cause is still not clear as it involves Flatpak, gamescope, Steam, and pressure-vessel. Nonetheless, the fix for this is to bring the window to the foreground just as Steam or gamescope would for Steam games. It does this by reimplementing Steam mode window management, by acquiring the non-Steam game's (e.g., Lutris, Heroic Games Launcher, etc.) app ID then changing the values of the relevant gamescope X11 atoms to what they should be at launch.
 
